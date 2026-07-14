@@ -1,27 +1,66 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
 
 {% block content %}
 
-<h2>Nova Tarefa</h2>
+<h2>
+    {% if editando %}
+        Editar Tarefa
+    {% else %}
+        Nova Tarefa
+    {% endif %}
+</h2>
 
-<form>
+<form method="POST">
 
-<input
-type="text"
-placeholder="Título da tarefa">
+    <label>Título</label>
+    <input class="form-control"
+           type="text"
+           name="titulo"
+           value="{{ tarefa.titulo if tarefa else '' }}"
+           required>
 
-<br><br>
+    <br>
 
-<textarea
-placeholder="Descrição"></textarea>
+    <label>Descrição</label>
 
-<br><br>
+    <textarea
+        class="form-control"
+        name="descricao">{{ tarefa.descricao if tarefa else '' }}</textarea>
 
-<button>
+    <br>
 
-Salvar
+    <label>Prioridade</label>
 
-</button>
+    <select
+        class="form-select"
+        name="prioridade">
+
+        <option value="Alta"
+        {% if tarefa and tarefa.prioridade=="Alta" %}selected{% endif %}>
+        Alta
+        </option>
+
+        <option value="Média"
+        {% if tarefa and tarefa.prioridade=="Média" %}selected{% endif %}>
+        Média
+        </option>
+
+        <option value="Baixa"
+        {% if tarefa and tarefa.prioridade=="Baixa" %}selected{% endif %}>
+        Baixa
+        </option>
+
+    </select>
+
+    <br>
+
+    <button class="btn btn-success" type="submit">
+        Salvar
+    </button>
+
+    <a href="/" class="btn btn-secondary">
+        Cancelar
+    </a>
 
 </form>
 
